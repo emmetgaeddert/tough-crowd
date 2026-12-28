@@ -1,0 +1,9 @@
+# Lets render.com set the site up by itself from this repository
+services:
+  - type: web
+    name: tough-crowd
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz

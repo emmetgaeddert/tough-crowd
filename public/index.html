@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tough Crowd</title>
+<meta name="description" content="A trivia game at a concert. Beat your last guess and the crowd cheers. Slip up and they boo. Play solo or against a friend.">
+<meta property="og:title" content="Tough Crowd"><meta property="og:description" content="Beat your last guess or get booed off stage.">
+<link rel="icon" href="art/face.webp">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a0f22;--paper:#fffdf7;--blue:#087684;--red:#c92f3f;--gold:#ffc928}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2a0a1c;color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+#scene{position:fixed;inset:0;width:100%;height:100%}
+#beams path{opacity:.16;transform-box:view-box;transition:opacity .3s;animation:sway 7s ease-in-out infinite alternate}
+#beams path:nth-child(even){animation-duration:5.5s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+[data-mood=cheer][data-level="1"] #beams path{opacity:.24}[data-mood=cheer][data-level="2"] #beams path{opacity:.34}[data-mood=cheer][data-level="3"] #beams path{opacity:.46}[data-mood=cheer][data-level="4"] #beams path{opacity:.6}[data-mood=boo] #beams path{opacity:.04}
+#dim{opacity:0;transition:opacity .4s}[data-mood=boo] #dim{opacity:.45}
+#spot{transform-origin:600px 588px;transform:translateY(14px) scale(.68)}
+#singer image,#c0 image,#c1 image{opacity:0}
+[data-mood=idle] .m-idle,[data-mood=cheer] .m-cheer,[data-mood=boo] .m-boo{opacity:1!important}
+[data-mood=cheer][data-level="0"] .m-cheer{opacity:0!important}[data-mood=cheer][data-level="0"] .m-idle{opacity:1!important}
+#singer,#confetti rect{transform-box:fill-box}#singer{transform-origin:50% 100%;animation:groove 1.1s ease-in-out infinite alternate}
+@keyframes groove{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) scaleY(.985)}}
+[data-mood=cheer] #singer{animation:jump .5s ease-out infinite alternate}@keyframes jump{to{transform:translateY(var(--j,-12px))}}
+[data-level="0"]{--j:-2px;--b:3px;--s:.8s}[data-level="1"]{--j:-8px;--b:7px;--s:.6s}[data-level="2"]{--j:-16px;--b:12px;--s:.5s}[data-level="3"]{--j:-28px;--b:18px;--s:.42s}[data-level="4"]{--j:-44px;--b:26px;--s:.34s}
+[data-mood=boo] #singer{animation:none}
+[data-mood=cheer][data-level="3"] #hop,[data-mood=cheer][data-level="4"] #hop{opacity:1!important}[data-mood=cheer][data-level="3"] #rock,[data-mood=cheer][data-level="4"] #rock{opacity:0!important}
+#c0,#c1{animation:bob 1.4s ease-in-out infinite alternate}#c1{animation-delay:-.7s}@keyframes bob{to{transform:translateY(5px)}}
+[data-mood=cheer] :is(#c0,#c1){animation:up var(--s) ease-out infinite alternate}[data-mood=cheer] #c1{animation-delay:calc(var(--s)*-.6)}@keyframes up{from{transform:translateY(6px)}to{transform:translateY(calc(var(--b)*-1))}}
+[data-mood=boo] :is(#c0,#c1){animation:up .5s linear infinite alternate;--b:4px}
+#toms image{opacity:0}[data-mood=boo] #toms image{animation:toss .8s ease-in both}[data-mood=boo] #toms :nth-child(2){animation-delay:.35s}[data-mood=boo] #toms :nth-child(3){animation-delay:.7s}
+@keyframes toss{0%{opacity:1;transform:translate(var(--fx),260px) scale(1.5)}60%{transform:translate(calc(var(--fx)*.4),-40px) scale(1.1)}95%{opacity:1}100%{opacity:0;transform:none}}
+#confetti rect{opacity:0;animation:fall 2.2s linear both}@keyframes fall{0%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translate(var(--x),720px) rotate(var(--r))}}
+#blink{animation:blink 4.4s infinite step-end}@keyframes blink{0%{opacity:0}96%{opacity:1}99%{opacity:0}}[data-mood=cheer]:not([data-level="0"]) #blink,[data-mood=boo] #blink{animation:none}
+header,main{position:relative}
+header,.home{color:#fff}header button{color:#fff}header{display:flex;justify-content:space-between;padding:10px 16px}
+button{font:600 17px/1.1 Outfit,system-ui,sans-serif;min-height:48px;padding:12px 20px;border:0;border-radius:14px;color:var(--ink);background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header button{padding:10px 8px;font-size:16px}#logo{font:400 20px Chango,Outfit,sans-serif}
+.big{background:var(--ink);color:#fff}.big:hover{background:var(--blue)}
+.ghost{background:#fffdf7;box-shadow:inset 0 0 0 2px var(--ink)}.ghost:hover{background:#ffe9b0}
+.risk{background:var(--gold)}.risk:hover{background:#ffb700}
+main{max-width:620px;margin:0 auto;padding:0 16px 32px}
+h1{font:400 clamp(42px,11.4vw,76px)/1 Chango,Outfit,sans-serif;margin:0}
+.home{text-align:center}.home .row{justify-content:center}
+.lead{font-size:20px;line-height:1.35;max-width:30em;margin:12px auto 18px;font-weight:600;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.how{list-style:none;display:flex;justify-content:center;gap:18px;padding:0;margin:20px 0 0;text-align:left;font-size:15px;line-height:1.25;font-weight:600}
+.how li{display:flex;gap:6px;align-items:center;max-width:210px}.ico{flex:none;object-fit:contain}.home .big{background:var(--gold);color:var(--ink)}.home .big:hover{background:#ffe07a}.home .ghost{box-shadow:none}h1,.lead,.stats{text-shadow:0 2px 0 #2a0a1c99,0 0 18px #2a0a1c}
+.levels{list-style:none;display:flex;justify-content:center;gap:6px;padding:12px 10px;margin:20px 0 0;background:#fffdf7;color:var(--ink);border-radius:18px;font-size:14px;font-weight:600;line-height:1.15}.levels li{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.stats{font-weight:600;margin:12px 0 0}
+.card{background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 8px 0 #171a3326}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:6px;border-radius:3px;background:#e6dfcf}.steps .done{background:var(--ink)}.steps .now{background:var(--gold)}
+h2{font:800 clamp(24px,5.4vw,32px)/1.12 Outfit,system-ui,sans-serif;margin:0 0 16px;text-wrap:balance}
+.meter{position:relative;height:60px;margin:0 0 10px}.meter i{position:absolute;left:44px;right:8px;bottom:4px;height:12px;border-radius:6px;background:linear-gradient(90deg,#c92f3f 0 20%,#ffb52e 45%,#12b5c4)}.meter img{position:absolute;bottom:6px;width:54px;height:54px;object-fit:contain}#boos{left:0;bottom:0!important;width:38px!important;height:38px!important}#face{left:calc(34px + var(--p,1)*(100% - 88px));bottom:10px!important}.near #face{animation:shake .25s infinite}@keyframes shake{50%{transform:translateY(-4px) rotate(6deg)}}
+#say{display:block}.trail{list-style:none;display:flex;gap:6px;overflow-x:auto;margin:10px 0 12px;padding:0;min-height:38px;align-items:center;font-size:15px}.trail li{flex:none;display:flex;align-items:center;gap:5px;background:#ffe9b0;border-radius:10px;padding:4px 10px 4px 6px}.trail .bad{background:#f7cfc8;text-decoration:none}.trail .none{flex:1;background:none;padding:0}
+#b-bank{width:100%}#b-bank:disabled{background:#ece5d3;color:#5b5d70;cursor:default}.loots{display:flex!important;flex-wrap:wrap;align-items:center;gap:2px;min-height:26px}
+form{display:flex;gap:8px}input{flex:1;font:600 20px Outfit,system-ui,sans-serif;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}input::placeholder{color:#6b6d7e}
+.hint{font-size:15px;margin:12px 0 0;display:flex;justify-content:space-between;gap:12px;white-space:pre-line}#sec{font-variant-numeric:tabular-nums}
+.found{display:flex;align-items:center;gap:14px;margin-bottom:16px}.found div{flex:1}.found b{display:block;font-size:26px;line-height:1.1;overflow-wrap:anywhere}.found strong{white-space:nowrap;font:400 38px Chango,Outfit,sans-serif}
+.rare{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;font-size:15px}.rare span{width:100%;font-weight:600}.rare em{font-style:normal;background:#ffe9b0;border-radius:8px;padding:4px 10px}
+.sum{font-weight:600;margin-left:auto}
+.tot{display:flex;gap:16px;align-items:center}.tot>strong{flex:none;font:400 clamp(40px,10vw,58px)/1 Chango,Outfit,sans-serif}.tot b{display:block;font-size:22px;line-height:1.15}
+.log{list-style:none;margin:14px 0;padding:0}.log li{display:flex;gap:10px;align-items:center;padding:5px 0;border-top:1px solid #e6dfcf}.log span{flex:1;line-height:1.2}.log b,.log small{display:block}.log small{font-size:14px;color:#55576a}.log img,.log i{flex:none}.log strong{font-size:20px}
+dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);padding:24px;max-width:340px}dialog::backdrop{background:#171a3399}.buy{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:600;text-decoration:none;margin-bottom:12px}dialog h2{margin-bottom:10px}#pass{width:min(380px,calc(100vw - 32px));max-width:none}#passmsg{min-height:22px;margin:8px 0;color:#a5202f}.vs p{margin:0 0 14px}.vs label{display:block;font-weight:600;margin-bottom:4px}.vs>input{width:100%;margin-bottom:12px}.wide{width:100%;margin-bottom:12px}#vs-code{text-transform:uppercase}#vs-code::placeholder{text-transform:none}.vs .hint{color:#a5202f;min-height:22px;margin:8px 0}
+.vs .code{font:400 clamp(56px,16vw,84px)/1 Chango,Outfit,sans-serif;text-align:center;letter-spacing:.08em;margin:8px 0 14px}.big:disabled{background:#ece5d3;color:#5b5d70;cursor:default}
+.vsline{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:10px}.vsline b{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vbar{flex:1;height:8px;border-radius:4px;background:#e6dfcf;overflow:hidden}.vbar i{display:block;height:100%;background:#ff7a2e;transition:width .5s linear}.vsnote{margin:0 0 8px}
+.duel li>:not(span){width:92px;text-align:right;overflow:hidden;text-overflow:ellipsis}.duel strong{color:#6d6072}.duel .up{color:#087684}
+dialog p{margin:0 0 16px;font-weight:600}
+.no{animation:no .3s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-width:600px){.how{flex-direction:column;gap:4px;width:max-content;max-width:100%;margin:16px auto 0;background:#fffdf7;border-radius:16px;padding:8px 14px}.how li{max-width:none}.lead{font-size:18px}.card{padding:16px}form .big{padding:12px 14px}}
+@media(min-width:900px) and (min-aspect-ratio:5/4){main{max-width:none;width:min(560px,50vw);margin:0 0 0 max(3vw,calc(50vw - 620px))}#spot{transform:translate(235px,8px)}.home{padding-top:4vh}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body data-mood="idle" data-level="0">
+<svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="b0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd447"/><stop offset="1" stop-color="#ffd447" stop-opacity="0"/></linearGradient><linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7a2e"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></linearGradient><linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#35d6e8"/><stop offset="1" stop-color="#35d6e8" stop-opacity="0"/></linearGradient></defs>
+<image href="art/bg.webp" x="0" y="0" width="1200" height="700"/>
+<g id="beams"><path d="M200 88h20L565 640h-190z" fill="url(#b0)" style="transform-origin:210px 88px"/><path d="M330 88h20L615 640h-190z" fill="url(#b1)" style="transform-origin:340px 88px"/><path d="M460 88h20L655 640h-190z" fill="url(#b2)" style="transform-origin:470px 88px"/><path d="M590 88h20L695 640h-190z" fill="url(#b1)" style="transform-origin:600px 88px"/><path d="M720 88h20L735 640h-190z" fill="url(#b0)" style="transform-origin:730px 88px"/><path d="M850 88h20L775 640h-190z" fill="url(#b2)" style="transform-origin:860px 88px"/><path d="M980 88h20L825 640h-190z" fill="url(#b0)" style="transform-origin:990px 88px"/></g><rect id="dim" width="1200" height="700" fill="#14030d"/>
+<g id="spot"><ellipse cx="600" cy="584" rx="105" ry="17" fill="#14030d" opacity=".5"/>
+<g id="singer"><image class="m-idle" href="art/p0.webp" x="455" y="276" width="290" height="333.5"/><image id="blink" href="art/p1.webp" x="455" y="276" width="290" height="333.5"/><image id="rock" class="m-cheer" href="art/p2.webp" x="455" y="276" width="290" height="333.5"/><image id="hop" href="art/p3.webp" x="455" y="276" width="290" height="333.5"/><image class="m-boo" href="art/p4.webp" x="455" y="276" width="290" height="333.5"/></g>
+<g id="toms"><image href="art/tomato.webp" x="560" y="380" width="54" height="54" style="--fx:-190px"/><image href="art/tomato.webp" x="590" y="440" width="54" height="54" style="--fx:210px"/><image href="art/tomato.webp" x="545" y="470" width="54" height="54" style="--fx:-60px"/></g>
+</g><g id="confetti"></g>
+<g id="c0"><image class="m-idle" href="art/c0idle.webp" x="0" y="470" width="1200" height="260"/><image class="m-cheer" href="art/c0cheer.webp" x="0" y="470" width="1200" height="260"/><image class="m-boo" href="art/c0boo.webp" x="0" y="470" width="1200" height="260"/></g>
+<g id="c1"><image class="m-idle" href="art/c1idle.webp" x="0" y="470" width="1200" height="260"/><image class="m-cheer" href="art/c1cheer.webp" x="0" y="470" width="1200" height="260"/><image class="m-boo" href="art/c1boo.webp" x="0" y="470" width="1200" height="260"/></g>
+</svg>
+<header><button id="logo" aria-label="Tough Crowd home">Tough Crowd</button><button id="mute">Sound on</button></header>
+<main id="app"></main>
+<dialog id="leave"><p id="leavemsg">Leave this round? Today’s show will start over.</p><div class="row"><button class="big" id="stay">Keep playing</button><button class="ghost" id="quit">Leave</button></div></dialog>
+<dialog id="pass"><h2>Backstage Pass</h2><p>Unlimited shows for $5, paid once. Without it you get today’s show and one free play a day.</p>
+<a class="big buy" id="pay" target="_blank" rel="noopener">Get the pass, $5</a>
+<form id="passform"><input id="passcode" aria-label="Pass code" placeholder="Got a code?" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"><button class="risk">Unlock</button></form>
+<p class="hint" id="passmsg" role="status"></p><button class="ghost" id="later">Not now</button></dialog>
+<script src="data.js"></script><script src="more.js"></script><script src="net.js"></script><script src="versus.js"></script><script src="game.js"></script>
+</body></html>

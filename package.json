@@ -1,0 +1,16 @@
+{
+  "name": "tough-crowd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A trivia game at a concert, with online versus rooms",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/rooms.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}
